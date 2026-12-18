@@ -24,3 +24,6 @@ jobs:
           image=ghcr.io/taverngripe/botavern-benchmark:v1.0.0
           docker build --label org.opencontainers.image.source=https://github.com/tavernGripe/botavern-benchmark -t "$image" .
           docker push "$image"
+          baseline=ghcr.io/taverngripe/botavern-benchmark:baseline-v1.0.0
+          docker build --target baseline --label org.opencontainers.image.source=https://github.com/tavernGripe/botavern-benchmark -t "$baseline" .
+          docker push "$baseline"
