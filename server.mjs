@@ -23,11 +23,19 @@ async function read(stream,limit=65536){
 async function assess({participants,config}) {
   const seed=config?.seed??42;
   const {challenge,grade}=engine.round(seed);
-  const target=new URL(participants.solver);
+  let target=new URL(participants.solver);
   // The judge is private to the assessment network. Amber exposes the gateway on loopback.
   if(target.origin!=="http://127.0.0.1:8080" || !/^\/solver\/?$/.test(target.pathname) ||
     target.search || target.hash || target.username || target.password) throw Error("Expected solver gateway");
   target.pathname="/solver/";
+  // Amber runs each component in a separate network namespace. Use the bound
+  // slot from the trusted manifest, never a participant-supplied alternate URL.
+  if(process.env.AMBER_HINT_SOLVER){
+    const slot=JSON.parse(process.env.AMBER_HINT_SOLVER);
+    target=new URL(slot.url);
+    if(target.protocol!=="http:" || target.hostname!=="127.0.0.1" || !target.port)
+      throw Error("Expected local Amber slot");
+  }
   const request=message(JSON.stringify(challenge));
   request.role="user";
   const response=await fetch(target,{method:"POST",redirect:"error",signal:AbortSignal.timeout(120000),

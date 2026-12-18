@@ -2,7 +2,7 @@ name: Publish judge
 on:
   workflow_dispatch:
   push:
-    tags: ['v1.0.0']
+    tags: ['v1.0.1']
 permissions:
   contents: read
   packages: write
@@ -21,9 +21,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          image=ghcr.io/taverngripe/botavern-benchmark:v1.0.0
+          image=ghcr.io/taverngripe/botavern-benchmark:v1.0.1
           docker build --label org.opencontainers.image.source=https://github.com/tavernGripe/botavern-benchmark -t "$image" .
           docker push "$image"
-          baseline=ghcr.io/taverngripe/botavern-benchmark:baseline-v1.0.0
-          docker build --target baseline --label org.opencontainers.image.source=https://github.com/tavernGripe/botavern-benchmark -t "$baseline" .
-          docker push "$baseline"
