@@ -1,0 +1,18 @@
+services:
+  gateway:
+    image: ghcr.io/rdi-foundation/agentbeats-gateway:v0.3
+    platform: linux/amd64
+    entrypoint: ["uv","run","python","src/main.py","--proxy-port","8080","--results-port","8081"]
+    environment:
+      SERVICE_URLS: '{"green":"http://127.0.0.1:9009","purple1":"http://127.0.0.1:9010"}'
+      PARTICIPANT_ROLES: '{"green":"judge","purple1":"solver"}'
+      ASSESSMENT_CONFIG: '{"seed":42}'
+  judge:
+    build: {context: ., target: judge}
+    network_mode: service:gateway
+    platform: linux/amd64
+  solver:
+    build: {context: ., target: baseline}
+    network_mode: service:gateway
+    platform: linux/amd64
+    command: ["--baseline","--port","9010"]
