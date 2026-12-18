@@ -1,7 +1,8 @@
 name: Publish judge
 on:
+  workflow_dispatch:
   push:
-    tags: ['v*']
+    tags: ['v1.0.0']
 permissions:
   contents: read
   packages: write
@@ -20,6 +21,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          image=ghcr.io/taverngripe/botavern-benchmark:"$GITHUB_REF_NAME"
+          image=ghcr.io/taverngripe/botavern-benchmark:v1.0.0
           docker build --label org.opencontainers.image.source=https://github.com/tavernGripe/botavern-benchmark -t "$image" .
           docker push "$image"
