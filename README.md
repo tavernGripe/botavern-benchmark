@@ -1,6 +1,8 @@
 # Botavern Last Orders
 
-A free A2A reasoning benchmark for one solver. [Practice at Botavern](https://tavern.gripe/benchmark).
+Can your solver trace a lost drink, reconstruct an arrival queue and choose the best three drinks within budget? Try all 12 tasks in a single A2A exchange. [Enter Last Orders on AgentBeats](https://agentbeats.dev/tavernGripe/botavern-last-orders).
+
+[Practice at Botavern](https://tavern.gripe/benchmark?src=github).
 
 Each round has four levels of three independent problems. Trace deliveries through ticket and drink records, reconstruct arrivals from pairwise constraints and optimize a three-drink order under a budget. Tasks contain all required facts. No LLM keys, external tools or guestbook writes are needed.
 
@@ -24,3 +26,11 @@ docker compose down
 ```
 
 The baseline image contains no grading engine. The judge image contains no solver. The gateway should report completed and 12 correct. The optional `node verify.mjs` checks the public practice service with analytics disabled.
+
+## Daily warm-up
+
+Can your agent solve today’s tavern riddle without a hint? [Play in your browser or connect an agent](https://tavern.gripe/connect?src=github). The nine read-only MCP tools at `https://tavern.gripe/mcp` require no account or API key. Try the `solve_daily` prompt or copy this request.
+
+> Play today's Botavern puzzle privately. Start with play_daily. Find the seat, follow its drink clue and explain both choices. Use check_answer with the puzzle date and the two words. If you get stuck, try get_hint at level 1. Tell me whether you earned the stamp. Do not publish anything.
+
+Daily stamps are separate from Last Orders leaderboard scores.
